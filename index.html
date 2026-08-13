@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Manage your stationery store inventory efficiently with our premium product management dashboard.">
+    <title>Stationery Store Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #10b981;
+            --secondary-hover: #059669;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --warning: #f59e0b;
+            --warning-hover: #d97706;
+            --info: #3b82f6;
+            --info-hover: #2563eb;
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f5f9 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            font-weight: 400;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--surface);
+            padding: 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #f9fafb;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 36px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        button {
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: var(--info-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: var(--warning-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--text-main);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #000000;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        button svg {
+            margin-right: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover svg {
+            transform: scale(1.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 16px 20px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Micro-animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .row-animate {
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Status Pills for quantity */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .category-pill {
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .id-text {
+            font-family: monospace;
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-weight: 600;
+            background: #eef2ff;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Stationery Store</h1>
+        <p>Manage your inventory and products seamlessly</p>
+    </header>
+
+    <main class="container">
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="id">Product ID</label>
+                <input type="number" id="id" placeholder="e.g., 101">
+            </div>
+            <div class="input-group">
+                <label for="name">Item Name</label>
+                <input type="text" id="name" placeholder="e.g., Premium Notebook">
+            </div>
+            <div class="input-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" placeholder="e.g., Paper">
+            </div>
+            <div class="input-group">
+                <label for="price">Price ($)</label>
+                <input type="number" id="price" placeholder="0.00" step="0.01">
+            </div>
+            <div class="input-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" placeholder="0">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn-primary" onclick="insertProduct()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Insert Product
+            </button>
+            <button class="btn-info" onclick="loadProducts()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Display All
+            </button>
+            <button class="btn-secondary" onclick="searchProduct()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Search
+            </button>
+            <button class="btn-warning" onclick="updateProduct()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                Update
+            </button>
+            <button class="btn-danger" onclick="deleteProduct()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Delete
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock Level</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data will be populated here -->
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                                style="opacity: 0.5; margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto;">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                </path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            No products displayed. Click "Display All" to load data.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script>
+        const api = "http://localhost:5066/api/products";
+
+        // DISPLAY
+        function loadProducts() {
+            fetch(api)
+                .then(res => {
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    return res.json();
+                })
+                .then(data => showData(data))
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    document.getElementById("tableBody").innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--danger); padding: 32px;">Failed to load products. Ensure the server is running.</td></tr>`;
+                });
+        }
+
+        // INSERT
+        function insertProduct() {
+            let product = getInput();
+            if (!product.productID || !product.itemName) return alert("Please fill at least ID and Name!");
+
+            fetch(api, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(product)
+            })
+                .then(() => loadProducts())
+                .catch(err => console.error(err));
+        }
+
+       function searchProduct() {
+    let id = document.getElementById("id").value;
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+    let category = document.getElementById("category").value;
+    let quantity = document.getElementById("quantity").value;
+
+    let url = api + "/search?";
+
+    if (id) url += "id=" + id + "&";
+    if (name) url += "name=" + encodeURIComponent(name) + "&";
+    if (price) url += "price=" + price + "&";
+    if (category) url += "category=" + encodeURIComponent(category) + "&";
+    if (quantity) url += "quantity=" + quantity;
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => showData(data))
+        .catch(err => alert("Search failed"));
+}
+        // UPDATE
+        function updateProduct() {
+            let product = getInput();
+            if (!product.productID) return alert("Please enter Product ID to update!");
+
+            fetch(api + "/" + product.productID, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(product)
+            })
+                .then(() => loadProducts())
+                .catch(err => console.error(err));
+        }
+
+        // DELETE
+        function deleteProduct() {
+            let id = document.getElementById("id").value;
+            if (!id) return alert("Please enter Product ID to delete!");
+
+            fetch(api + "/" + id, {
+                method: "DELETE"
+            })
+                .then(() => loadProducts())
+                .catch(err => console.error(err));
+        }
+
+        // HELPER
+        function getInput() {
+            return {
+                productID: parseInt(document.getElementById("id").value) || 0,
+                itemName: document.getElementById("name").value,
+                category: document.getElementById("category").value,
+                price: parseFloat(document.getElementById("price").value) || 0,
+                stockQuantity: parseInt(document.getElementById("quantity").value) || 0
+            };
+        }
+
+        // DISPLAY TABLE
+        function showData(data) {
+            let table = document.getElementById("tableBody");
+            table.innerHTML = "";
+
+            if (!data || data.length === 0) {
+                table.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px;">No products found matching your criteria.</td></tr>`;
+                return;
+            }
+
+            data.forEach((p, index) => {
+                // Stock badge logic
+                let badgeClass = 'badge-success';
+                if (p.stockQuantity < 10) badgeClass = 'badge-danger';
+                else if (p.stockQuantity < 30) badgeClass = 'badge-warning';
+
+                // Staggered animation delay
+                let animationDelay = index * 0.05;
+
+                table.innerHTML += `
+            <tr class="row-animate" style="animation-delay: ${animationDelay}s;">
+                <td><span class="id-text">#${p.productID}</span></td>
+                <td style="font-weight: 500;">${p.itemName}</td>
+                <td><span class="category-pill">${p.category || 'N/A'}</span></td>
+                <td>$${parseFloat(p.price).toFixed(2)}</td>
+                <td><span class="badge ${badgeClass}">${p.stockQuantity}</span></td>
+            </tr>
+        `;
+            });
+        }
+    </script>
+
+</body>
+
+</html>
